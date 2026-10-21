@@ -27,7 +27,7 @@ export const narrative = [
     stage: 'Engineering',
     category: 'engineering',
     line: 'Make the data reliable, repeatable and fast to query.',
-    proof: 'PySpark analysis · Airflow ETL at Care.fi',
+    proof: 'PySpark analysis · ETL pipelines at Care.fi',
   },
   {
     stage: 'Machine learning',

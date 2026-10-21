@@ -14,7 +14,7 @@ export default function About() {
             compare it against alternatives before reporting a result.
           </p>
           <p>
-            My internships covered business reporting at IVISH AI Quantum and Airflow, PySpark and SQL pipelines at
+            My internships covered business reporting at IVISH AI Quantum and PySpark and SQL pipelines at
             Care.fi. Outside work I build projects that connect those pieces, from dashboards to a retrieval-augmented
             chatbot with its own evaluation harness.
           </p>

@@ -8,8 +8,8 @@ export const experience: Role[] = [
     dates: 'Jun 2026 – Sep 2026',
     place: 'Gurugram, India',
     points: [
-      'Built and maintained Airflow-orchestrated ETL pipelines in PySpark and SQL, moving large healthcare datasets from OLTP sources into analytical tables stored as partitioned Parquet on AWS S3.',
-      'Designed idempotent loads with embedded validation and quality checks, and tuned SQL using query plans to avoid full table scans.',
+      'Built ETL pipelines in PySpark and SQL on large-scale healthcare data, moving it from OLTP sources into analytical tables.',
+      'Added validation and quality checks to the loads, and tuned SQL using query plans to avoid full table scans.',
       'Applied machine learning in Python to pipeline outputs for predictive insights, and reviewed and tested code produced with AI coding assistants.',
     ],
   },
@@ -30,7 +30,7 @@ export const skills: SkillGroup[] = [
   { group: 'Programming and data processing', items: ['Python', 'SQL', 'PySpark', 'Pandas', 'NumPy'] },
   {
     group: 'Data engineering',
-    items: ['ETL pipelines', 'Apache Airflow', 'Parquet', 'Partitioning', 'Idempotent loads', 'Data validation', 'Query plans', 'OLTP vs OLAP'],
+    items: ['ETL pipelines', 'Data validation', 'Query plans', 'OLTP vs OLAP'],
   },
   { group: 'Analytics and visualization', items: ['Power BI', 'Advanced Excel', 'KPI reporting', 'EDA', 'Matplotlib', 'Seaborn', 'Plotly', 'Streamlit'] },
   { group: 'Machine learning', items: ['scikit-learn', 'LightGBM', 'Feature engineering', 'Model evaluation', 'Regression'] },
