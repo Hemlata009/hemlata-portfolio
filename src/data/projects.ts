@@ -4,6 +4,55 @@ const GH = 'https://github.com/hemlata009'
 
 export const projects: Project[] = [
   {
+    slug: 'querypilot-text-to-sql',
+    title: 'QueryPilot: Natural Language to SQL',
+    summary:
+      'Ask sales questions in plain English. The app generates PostgreSQL with Claude, validates it structurally, runs it under a read-only role with timeouts and row caps, and explains the answer using only the returned rows.',
+    categories: ['genai', 'engineering'],
+    stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'sqlglot', 'SQLAlchemy', 'Claude', 'React', 'TypeScript', 'Docker'],
+    problem:
+      'A language model can write SQL that looks right but is wrong, slow or unsafe. Business users cannot check it, and a database should never run unreviewed model output.',
+    objective:
+      'Build a natural-language data assistant where the generated SQL is checked before it runs, the database limits what it can do, and answer quality is measured on a fixed benchmark.',
+    data: 'A six-table sales schema (customers, products, categories, orders, order_items, payments) seeded with 300 customers and 4,000 orders, plus a 31-case benchmark: 26 answerable questions and 5 refusal, ambiguity or safety cases.',
+    approach: [
+      'Orchestrate the flow as a LangGraph workflow: generate SQL, validate, execute, repair on error (bounded retries), then explain.',
+      'Validate SQL by parsing it with sqlglot, not regex: a single SELECT only, an allowlist of tables and functions, and no DML, DDL or writable CTEs. The executed text is the re-rendered syntax tree, not the model string.',
+      'Run queries as a read-only PostgreSQL role with a statement timeout, a row cap and bounded concurrency.',
+      'Give the model schema text, sanitised errors and at most 20 sample rows; wrap questions and database values as untrusted data in prompts.',
+      'Serve a FastAPI backend with JWT auth, rate limits and audit events, and a React workspace with results table, chart, SQL panel and history.',
+      'Score the system with an evaluation harness that records prompt version, correctness, execution success and refusal behaviour.',
+    ],
+    workflow: ['Question', 'LLM writes SQL', 'AST validation', 'Read-only execution', 'Repair loop', 'Explanation from returned rows'],
+    decisions: [
+      'Safety is layered: database role, syntax-tree validation, a type boundary so only validated queries can execute, and execution limits. No single layer is trusted alone.',
+      'Used a syntax-tree validator instead of regex because string checks are easy to bypass with comments or nested statements.',
+      'Revenue is defined once in a metrics file (net of discounts, shipped and completed orders only), so the model does not invent its own definition.',
+      'Kept a demo mode with canned SQL so the whole stack can be run and tested offline; it is labelled as not a language model.',
+    ],
+    results: [
+      { label: 'Correct answers', value: '92.3%', note: '24 of 26 answerable questions, one real-model run, 2026-10-20' },
+      { label: 'Refusals', value: '5 of 5', note: 'unsafe or ambiguous questions refused' },
+      { label: 'Execution success', value: '100%', note: 'generated queries ran without error' },
+      { label: 'Latency', value: '3.3 s', note: 'average per question' },
+    ],
+    resultsNote:
+      'One real-model benchmark run with Claude Sonnet 5.5 and prompt v1. Results vary between runs by about one or two cases. The two misses were strict-benchmark cases (a date boundary and a quarter label format), not wrong analysis.',
+    limitations: [
+      'Only one real-model benchmark run so far; correctness means result-set equality, so two different queries that return the same rows would both pass.',
+      'Single-process design (in-memory pool, cancel registry and rate limiter); scaling out needs a queue and shared state.',
+      'Tables are created without migrations, and literals are embedded in validated SQL rather than bound as parameters.',
+      'Runs locally on sample data; not deployed and not hardened for production use.',
+    ],
+    next: [
+      'Repeat the benchmark across several runs and prompt versions and report the spread.',
+      'Add migrations and a job queue so it can run on more than one process.',
+      'Publish a short demo video or screenshots.',
+    ],
+    repo: `${GH}/AI-Data-Assistant`,
+    demo: null,
+  },
+  {
     slug: 'document-rag-chatbot',
     title: 'Document RAG Chatbot',
     summary:

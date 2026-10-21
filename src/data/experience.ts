@@ -36,7 +36,7 @@ export const skills: SkillGroup[] = [
   { group: 'Machine learning', items: ['scikit-learn', 'LightGBM', 'Feature engineering', 'Model evaluation', 'Regression'] },
   {
     group: 'LLMs and AI applications',
-    items: ['RAG', 'Embeddings', 'FAISS', 'Cross-encoder reranking', 'LangChain', 'Prompt design', 'Retrieval evaluation'],
+    items: ['RAG', 'Embeddings', 'FAISS', 'Cross-encoder reranking', 'LangChain', 'Prompt design', 'Retrieval evaluation', 'Text-to-SQL', 'LangGraph', 'LLM evaluation'],
   },
   { group: 'Cloud and tools', items: ['AWS (S3, IAM)', 'Linux', 'Git and GitHub', 'Jira', 'AI coding assistants'] },
 ]
