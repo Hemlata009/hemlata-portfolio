@@ -12,9 +12,9 @@ describe('project data', () => {
     expect(new Set(projects.map((p) => p.title)).size).toBe(projects.length)
   })
 
-  it('has between four and six featured projects', () => {
+  it('has between four and seven featured projects', () => {
     expect(projects.length).toBeGreaterThanOrEqual(4)
-    expect(projects.length).toBeLessThanOrEqual(6)
+    expect(projects.length).toBeLessThanOrEqual(7)
   })
 
   it('fills every case-study field', () => {

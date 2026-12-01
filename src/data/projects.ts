@@ -4,6 +4,54 @@ const GH = 'https://github.com/hemlata009'
 
 export const projects: Project[] = [
   {
+    slug: 'olist-ecommerce-analytics',
+    title: 'Olist E-commerce Analytics: SQL, Excel and Power BI',
+    summary:
+      'End-to-end analysis of about 100,000 Brazilian marketplace orders: a cleaned star schema, PostgreSQL KPI queries, Python statistics, an Excel validation workbook and a Power BI report, with one KPI definition reconciled across Python, SQL and DAX.',
+    categories: ['analytics', 'engineering'],
+    stack: ['Python', 'Pandas', 'SciPy', 'PostgreSQL', 'SQL', 'Excel', 'Power BI', 'DAX', 'TMDL', 'Jupyter'],
+    problem:
+      'A marketplace operations lead needs to know how revenue is trending, where delivery fails and whether late delivery costs customer satisfaction. Numbers that differ between the SQL, the spreadsheet and the dashboard make every answer debatable.',
+    objective:
+      'Answer a frozen list of business questions with 17 KPIs defined once, and prove that Python, SQL, Excel and Power BI give the same number for every KPI.',
+    data: 'The public Olist dataset: nine related CSV files covering 99,441 orders, 112,650 order items, payments, 98,673 one-per-order reviews, customers, sellers, products and geolocation, from 2016 to 2018.',
+    approach: [
+      'Clean the raw tables into a nine-table star schema, logging every null and outlier treatment with its business reason instead of dropping rows.',
+      'Aggregate payments and items to order level before joining, and test that the sum of item price equals revenue after every join, so one-to-many joins cannot inflate revenue.',
+      'Load the schema into PostgreSQL and write KPI and business queries with CTEs, window functions and date logic.',
+      'Test delay versus review score with Spearman correlation and Mann-Whitney U, and segment customers with RFM.',
+      'Build an Excel workbook that recomputes the KPIs with SUMIFS, XLOOKUP and pivots, recalculated in Microsoft Excel with a status cell per check.',
+      'Generate the Power BI report from code as a PBIP project (TMDL model, PBIR pages), validate it against the Microsoft schemas, and check every measure with DAX queries inside Power BI Desktop.',
+    ],
+    workflow: ['Raw CSVs', 'Star schema + quality log', 'PostgreSQL KPIs', 'Python stats', 'Excel checks', 'Power BI report', 'Reconciliation'],
+    decisions: [
+      'One KPI definition everywhere: revenue is item price of delivered orders, and the same rule is coded in Python, SQL, Excel formulas and DAX.',
+      'The Power BI report is generated from scripts instead of clicked together, so it lives in git as text and can be rebuilt and re-tested in one command.',
+      'A hidden check page computes every KPI in Power BI next to the Python value. Running it in the real DAX engine caught a bug the Python replica of the DAX could not: a reserved variable name.',
+      'Trend charts show complete months only, because the first and last months of the data have too few orders to compare.',
+      'Review-score findings are reported as associations, not causes, since late orders also differ by region, seller and category.',
+    ],
+    results: [
+      { label: 'Revenue analysed', value: 'R$ 13.22 M', note: '96,478 delivered orders' },
+      { label: 'Review gap when late', value: '−2.02 stars', note: 'late 2.27 vs on-time 4.29 average, Mann-Whitney p < 1e-300' },
+      { label: 'Repeat purchase rate', value: '3.0%', note: 'customers with two or more delivered orders' },
+      { label: 'Cross-tool agreement', value: '82 of 82', note: 'Python vs SQL vs DAX columns; 51 of 51 Power BI check rows OK' },
+    ],
+    resultsNote:
+      'Late orders are 6.7% of reviewed deliveries but 32.5% of the 1 and 2 star reviews among them; lateness is regional (21.4% in AL against 4.5% in SP). Every number in the reports is traced to a saved result file by a script.',
+    limitations: [
+      'Historical public data that ends in 2018; the business questions were fixed before analysis, but there is no live data feed.',
+      'Review-score links are associations; no experiment or causal model was run.',
+      'The Power BI report is verified in Power BI Desktop but not published to the Power BI Service, which needs an organisational account.',
+    ],
+    next: [
+      'Publish the report to the Power BI Service with scheduled refresh.',
+      'Test a second-purchase campaign as an experiment, since repeat buying is the weakest metric.',
+    ],
+    repo: `${GH}/olist-ecommerce-analytics`,
+    demo: null,
+  },
+  {
     slug: 'querypilot-text-to-sql',
     title: 'QueryPilot: Natural Language to SQL',
     summary:
