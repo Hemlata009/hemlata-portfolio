@@ -4,6 +4,11 @@ import { profile } from './profile'
 import { projects } from './projects'
 import { CATEGORY_LABELS } from './types'
 
+// image files shipped in public/, keyed by URL path (/projects/...)
+const publicImages = new Set(
+  Object.keys(import.meta.glob('/public/projects/**/*.{png,jpg,jpeg,webp}')).map((k) => k.replace(/^\/public/, '')),
+)
+
 const urlOk = (u: string) => /^https:\/\/[^\s]+$/.test(u)
 
 describe('project data', () => {
@@ -39,6 +44,18 @@ describe('project data', () => {
       if (p.repo === null) continue
       expect(urlOk(p.repo)).toBe(true)
       expect(p.repo.startsWith(`${profile.github}/`)).toBe(true)
+    }
+  })
+
+  it('only shows screenshots that exist in public/ and have alt text and a caption', () => {
+    for (const p of projects) {
+      for (const s of p.screenshots ?? []) {
+        expect(s.src.startsWith(`/projects/${p.slug}/`), s.src).toBe(true)
+        expect(publicImages.has(s.src), s.src).toBe(true)
+        expect(s.alt.length, s.src).toBeGreaterThan(20)
+        expect(s.caption.length, s.src).toBeGreaterThan(10)
+        expect(s.width > 0 && s.height > 0).toBe(true)
+      }
     }
   })
 

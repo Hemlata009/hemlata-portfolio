@@ -20,6 +20,15 @@ export interface ModelRow {
   r2: number
 }
 
+export interface Screenshot {
+  /** Path under public/, e.g. /projects/<slug>/page.png */
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+}
+
 export interface Project {
   slug: string
   title: string
@@ -35,6 +44,8 @@ export interface Project {
   results: Metric[]
   resultsNote?: string
   modelTable?: ModelRow[]
+  /** Real screenshots of the delivered artefact (dashboard pages, app screens). */
+  screenshots?: Screenshot[]
   limitations: string[]
   next: string[]
   /** GitHub repository URL, or null when no public repository exists. */

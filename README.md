@@ -66,5 +66,5 @@ Keep the old site live until this one is verified, then point the domain over.
 ## Known limitations
 
 - Single-page app: social previews show the home-page title and image for every route.
-- No project screenshots yet; case studies use workflow diagrams and measured results instead.
+- Screenshots only where a real artefact exists (the Olist Power BI pages, in `public/projects/<slug>/`, listed in a project's `screenshots`); other case studies use workflow diagrams and measured results.
 - No contact form on purpose. Email is a plain `mailto:` link, so nothing can silently fail.

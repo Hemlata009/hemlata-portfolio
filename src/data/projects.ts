@@ -39,6 +39,29 @@ export const projects: Project[] = [
     ],
     resultsNote:
       'Late orders are 6.7% of reviewed deliveries but 32.5% of the 1 and 2 star reviews among them; lateness is regional (21.4% in AL against 4.5% in SP). Every number in the reports is traced to a saved result file by a script.',
+    screenshots: [
+      {
+        src: '/projects/olist-ecommerce-analytics/executive.png',
+        alt: 'Power BI Executive Overview page: KPI cards for revenue, orders, average order value, month-on-month growth, review score and on-time rate, monthly revenue and order trends, top 10 categories, revenue by state and a seller concentration curve.',
+        caption: 'Executive Overview: revenue, orders and growth for complete months, top categories, states and seller concentration.',
+        width: 1062,
+        height: 597,
+      },
+      {
+        src: '/projects/olist-ecommerce-analytics/operations.png',
+        alt: 'Power BI Operations and Delivery page: delivery KPI cards, on-time rate by month, a delivery-time histogram, late share by customer state, sellers with the most late orders and a seller scorecard.',
+        caption: 'Operations and Delivery: on-time trend, delivery-time distribution, late share by state and seller tables.',
+        width: 1062,
+        height: 597,
+      },
+      {
+        src: '/projects/olist-ecommerce-analytics/customer.png',
+        alt: 'Power BI Customer Experience page: review KPI cards, score distribution, average score for on-time versus late orders, score by state, RFM segment sizes, a recency by frequency heatmap, new versus repeat orders and the lowest-scoring categories.',
+        caption: 'Customer Experience: review scores, the on-time vs late gap, RFM segments and repeat buying.',
+        width: 1062,
+        height: 597,
+      },
+    ],
     limitations: [
       'Historical public data that ends in 2018; the business questions were fixed before analysis, but there is no live data feed.',
       'Review-score links are associations; no experiment or causal model was run.',

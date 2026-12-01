@@ -106,6 +106,22 @@ export default function ProjectPage() {
         {project.resultsNote && <p className="results-note">{project.resultsNote}</p>}
       </section>
 
+      {project.screenshots && project.screenshots.length > 0 && (
+        <section aria-labelledby="shots-title">
+          <h2 id="shots-title">Dashboard</h2>
+          <div className="shots">
+            {project.screenshots.map((s) => (
+              <figure key={s.src}>
+                <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${s.caption}`}>
+                  <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+                </a>
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="case-grid two">
         <section aria-labelledby="limits-title">
           <h2 id="limits-title">Limitations</h2>

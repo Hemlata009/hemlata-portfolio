@@ -535,6 +535,26 @@ ol {
   color: var(--muted);
   font-size: 0.95rem;
 }
+.shots figure {
+  margin: 1.25rem 0 1.75rem;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+.shots a:focus-visible img {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.shots figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 .next-project {
   margin-top: 3rem;
   padding-top: 1.25rem;

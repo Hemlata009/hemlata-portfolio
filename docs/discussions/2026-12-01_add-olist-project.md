@@ -20,3 +20,9 @@ Every number on the case study comes from the project's saved results (executive
 ## Next steps
 - Owner previews locally (`npm run build` then `npx vite preview`, open /projects/olist-ecommerce-analytics).
 - Push to GitHub only after owner approval; Vercel deploys from `main`.
+
+## Follow-up: dashboard screenshots
+- Added an optional `screenshots` field to `Project` (src, alt, caption, size) and a Dashboard section on the case study page; images open full size and load lazily.
+- The three Power BI pages are real captures from Power BI Desktop, stored in `public/projects/olist-ecommerce-analytics/`.
+- New test: every screenshot path exists in `public/`, sits under the project's slug and has alt text and a caption (checked that it fails when a file is missing).
+- Owner approved pushing once the screenshots were added.
